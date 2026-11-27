@@ -3,158 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0C0C0C">
 <title>MK Photography | Wedding, Pre-Wedding, Portrait & Event Photographer | Chennai & Kodavasal</title>
 <meta name="description" content="MK Photography by M. Manikandan. Wedding, pre-wedding, portrait, maternity, birthday and event photography in Chennai &amp; Kodavasal. Call +91 6382 787196 to book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff;
-    --bg-soft: #f6efe4;
-    --text: #2b2622;
-    --muted: #7a6f63;
-    --accent: #b08d57;
-    --sky: #b08d57;
-    --radius: 10px;
+    --bg: #0C0C0C;
+    --ink: #E9DFCF;            /* main text (warm cream) */
+    --muted: #a99f90;
+    --gold: #C9A96E;
+    --g1: #75654b;             /* heading gradient: top    */
+    --g2: #EBDDBE;             /*                  bottom  */
+    --sheet: #FBF7F0;          /* services sheet (warm white) */
+    --line: rgba(233,223,207,.22);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-  h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.2; }
+  html, body { background: var(--bg); }
+  body { font-family: 'Kanit', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.5; }
   a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
-  .container { width: min(1120px, 92%); margin: 0 auto; }
-  section { padding: 90px 0; }
-  .eyebrow { color: var(--sky); letter-spacing: .25em; text-transform: uppercase; font-size: .78rem; margin-bottom: 14px; }
-  .section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 14px; }
-  .section-sub { color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; }
+  main { overflow-x: clip; }
 
-  /* Nav */
-  header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(10px); border-bottom: 1px solid #6b5a4a26; }
-  nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
-  .logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; }
-  .logo span { color: var(--accent); }
-  nav ul { display: flex; gap: 30px; list-style: none; font-size: .92rem; }
-  nav ul a { color: var(--muted); transition: color .2s; }
-  nav ul a:hover { color: var(--text); }
-  .btn { display: inline-block; padding: 13px 30px; border-radius: 999px; font-weight: 500; font-size: .95rem; transition: all .25s; border: 1px solid var(--accent); }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: transparent; color: var(--accent); }
-  .btn-ghost { color: var(--accent); }
-  .btn-ghost:hover { background: var(--accent); color: #fff; }
-  .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+  .grad { background: linear-gradient(180deg, var(--g1) 0%, var(--g2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .big-title { font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: -.025em; text-align: center; font-size: clamp(3rem, 12vw, 160px); padding-bottom: .06em; }
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; text-align: center;
-    background: url('assets/hero.jpg') center/cover, linear-gradient(135deg, #fffdf9, #efe4d2); }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 62% 58% at 50% 52%, rgba(255,255,255,.88) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,.12), rgba(246,239,228,.5)); }
-  .hero { padding: 100px 0 60px; }
-  .hero .container { position: relative; z-index: 2; width: min(820px, 92%); }
-  .hero .eyebrow { color: #7a5a28; font-weight: 500; }
-  .hero .btn-ghost { background: rgba(255,255,255,.8); }
-  .hero .btn-ghost:hover { background: var(--accent); }
-  .hero h1, .hero p { text-shadow: 0 0 22px rgba(255,255,255,.95), 0 0 6px rgba(255,255,255,.85); }
-  .hero-slides { position: absolute; inset: -40px; z-index: 0; will-change: transform; }
-  .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.02); transition: opacity 1.6s ease, transform 0s 1.6s; }
-  .hero-slide.static, .hero-slide.static.on { opacity: 1; transform: none; transition: none; }
-  .hero-slide.on { opacity: 1; transform: scale(1.12); transition: opacity 1.6s ease, transform 9s linear; }
-  .hero-logo { width: min(260px, 60%); margin: 0 auto 26px; border-radius: 14px; box-shadow: 0 14px 40px rgba(60,40,20,.25); }
-  .hero h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); margin-bottom: 20px; }
-  .hero p { color: #5a4f45; max-width: 560px; margin: 0 auto 36px; font-size: 1.05rem; }
-  .hero .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  /* ---------- scroll reveal ---------- */
+  .fade { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 30px)); transition: opacity .7s cubic-bezier(.25,.1,.25,1) var(--d, 0s), transform .7s cubic-bezier(.25,.1,.25,1) var(--d, 0s); }
+  .fade.slow { transition-duration: .9s; }
+  .fade.in { opacity: 1; transform: none; }
 
-  /* Portfolio */
-  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
-  .filter { background: none; border: 1px solid #6b5a4a40; color: var(--muted); padding: 8px 20px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: all .2s; }
-  .filter.active, .filter:hover { border-color: var(--accent); color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .photo { position: relative; aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; cursor: pointer; background: linear-gradient(135deg, #efe4d2, #f6efe4); }
-  .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-  .photo:hover img { transform: scale(1.06); }
-  .photo .tag { position: absolute; left: 14px; bottom: 14px; background: rgba(255,255,255,.88); color: var(--text); padding: 4px 14px; border-radius: 999px; font-size: .78rem; }
-  .photo.hide { display: none; }
+  /* ---------- buttons ---------- */
+  .btn-book { display: inline-block; border: none; cursor: pointer; border-radius: 999px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); font: 500 .75rem 'Kanit', sans-serif; text-transform: uppercase; letter-spacing: .1em; padding: 12px 32px; white-space: nowrap;
+    background: linear-gradient(123deg, #2a1c0a 7%, #9c7a43 37%, #c49a55 72%, #7a4a14 100%);
+    box-shadow: 0 4px 4px rgba(201,169,110,.25), 4px 4px 12px #b08d57 inset; outline: 2px solid #fff; outline-offset: -3px; transition: filter .2s; }
+  .btn-book:hover { filter: brightness(1.12); }
+  .btn-ghost { background: transparent; cursor: pointer; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); font: 500 .8rem 'Kanit', sans-serif; text-transform: uppercase; letter-spacing: .1em; padding: 11px 26px; transition: background .2s; white-space: nowrap; }
+  .btn-ghost:hover { background: rgba(233,223,207,.12); }
+  @media (min-width: 640px) { .btn-book { font-size: .875rem; padding: 14px 40px; } .btn-ghost { font-size: 1rem; padding: 14px 36px; } }
+  @media (min-width: 768px) { .btn-book { font-size: 1rem; padding: 16px 48px; } }
 
-  /* Services */
-  .services { background: var(--bg-soft); }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .card { position: relative; overflow: hidden; background: var(--bg); border: 1px solid #6b5a4a26; border-radius: var(--radius); padding: 32px 26px; transition: transform .25s, border-color .25s; }
-  .card { box-shadow: 0 6px 20px rgba(107,90,74,.07); }
-  .card:hover { border-color: var(--accent); }
-  .card .icon { font-size: 1.8rem; margin-bottom: 14px; }
-  .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: .93rem; }
-  .card .price { margin-top: 16px; color: var(--sky); font-weight: 600; }
+  /* ---------- sticky mini bar (appears after the hero) ---------- */
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 4%; background: rgba(12,12,12,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); transform: translateY(-110%); transition: transform .35s ease; }
+  .topbar.show { transform: none; }
+  .topbar .brand { font-weight: 600; letter-spacing: .02em; font-size: 1.1rem; }
+  .topbar .brand span { color: var(--gold); }
+  .topbar ul { list-style: none; display: none; gap: 28px; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+  .topbar ul a:hover { color: var(--gold); }
+  .topbar .btn-book { padding: 9px 22px; font-size: .75rem; }
+  @media (min-width: 760px) { .topbar ul { display: flex; } }
 
-  /* About */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .about-img { aspect-ratio: 4/5; border-radius: var(--radius); background: linear-gradient(135deg, #efe4d2, #f6efe4) center/cover; }
-  .stats { display: flex; flex-wrap: wrap; gap: 18px 36px; margin-top: 30px; }
-  .about-grid > * { min-width: 0; }
-  .stats strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--sky); }
-  .stats span { color: var(--muted); font-size: .85rem; }
+  /* ---------- HERO ---------- */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; overflow-x: clip; background: var(--bg); }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 22px 0; gap: 8px; }
+  .nav a { font-weight: 500; text-transform: uppercase; letter-spacing: .05em; font-size: .78rem; transition: opacity .2s; }
+  .nav a:hover { opacity: .7; }
+  .nav .nav-logo img { height: 40px; width: auto; border-radius: 8px; }
+  .h-wrap { overflow: hidden; margin-top: 22px; padding: 0 3vw; text-align: center; }
+  .hero h1 { display: inline-block; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.02; white-space: nowrap; font-size: 9vw; padding-bottom: .06em; }
+  .hero .spacer { flex: 1; }
+  .hero .bottom { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding: 0 22px 26px; }
+  .hero .tag { font-weight: 300; text-transform: uppercase; letter-spacing: .03em; line-height: 1.35; max-width: 160px; font-size: clamp(.75rem, 1.4vw, 1.5rem); }
+  .hero-card { position: absolute; left: 50%; transform: translateX(-50%); z-index: 10; width: 290px; top: 50%; margin-top: -90px; }
+  .magnet-in { will-change: transform; }
+  .hero-card img { width: 100%; height: auto; border-radius: 28px; box-shadow: 0 24px 70px rgba(0,0,0,.6); border: 1px solid var(--line); background: #1a1713; min-height: 140px; }
+  .hero-card.empty { display: none; }
+  @media (min-width: 640px) {
+    .nav a { font-size: .95rem; } .h-wrap { margin-top: 18px; }
+    .hero .bottom { padding: 0 32px 32px; } .hero .tag { max-width: 230px; }
+    .hero-card { width: 380px; top: auto; bottom: 0; margin-top: 0; } .hero-card img { border-radius: 40px 40px 0 0; border-bottom: 0; }
+  }
+  @media (min-width: 768px) { .nav { padding: 30px 40px 0; } .nav a { font-size: 1.1rem; } .hero .bottom { padding: 0 40px 40px; } .hero .tag { max-width: 270px; } .hero-card { width: 460px; } }
+  @media (min-width: 1024px) { .nav a { font-size: 1.3rem; } .hero-card { width: 540px; } .hero-card img { border-radius: 60px 60px 0 0; } }
 
-  /* Testimonials */
-  .testimonials { background: var(--bg-soft); }
-  .quote { background: var(--bg); border-radius: var(--radius); padding: 30px; border: 1px solid #6b5a4a26; }
-  .quote p { font-style: italic; color: var(--muted); margin-bottom: 16px; }
-  .quote strong { color: var(--sky); font-size: .9rem; }
+  /* ---------- MARQUEE ---------- */
+  .marquee { padding: 96px 0 40px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .marquee:empty, .marquee.none { display: none; }
+  .row { display: flex; gap: 12px; will-change: transform; }
+  .row img { width: 420px; height: 270px; flex: none; border-radius: 16px; object-fit: cover; background: #1a1713; }
+  @media (max-width: 640px) { .row img { width: 300px; height: 195px; } }
+  @media (min-width: 640px) { .marquee { padding-top: 128px; } } @media (min-width: 768px) { .marquee { padding-top: 160px; } }
 
-  /* Contact */
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-  .contact-info p { color: var(--muted); margin-bottom: 14px; }
-  .contact-info a:hover { color: var(--accent); }
+  /* ---------- ABOUT ---------- */
+  .about { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; }
+  .deco { position: absolute; width: 96px; aspect-ratio: 4/5; border-radius: 18px; overflow: hidden; border: 2px solid rgba(233,223,207,.25); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .deco img { width: 100%; height: 100%; object-fit: cover; }
+  .deco.d1 { top: 3%; left: 2%; rotate: -7deg; } .deco.d2 { bottom: 5%; left: 3%; rotate: 5deg; }
+  .deco.d3 { top: 4%; right: 2%; rotate: 6deg; } .deco.d4 { bottom: 5%; right: 3%; rotate: -5deg; }
+  @media (min-width: 640px) { .deco { width: 140px; } .deco.d2 { left: 6%; } .deco.d4 { right: 6%; } }
+  @media (min-width: 768px) { .deco { width: 190px; border-radius: 26px; } .deco.d1 { left: 4%; } .deco.d3 { right: 4%; } .deco.d2 { left: 10%; } .deco.d4 { right: 10%; } }
+  .about .stack { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 56px; width: 100%; max-width: 1000px; }
+  .about .blk p { max-width: 620px; }
+  .about .blk { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+  .me { width: 150px; aspect-ratio: 4/5; border-radius: 28px; background: #1a1713 center top/cover; border: 2px solid rgba(233,223,207,.3); box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  .about p { text-align: center; line-height: 1.7; font-size: clamp(1rem, 2vw, 1.3rem); }
+  .about p.rev { font-weight: 500; }
+  .about p.soft { font-weight: 300; color: var(--muted); margin-top: -10px; }
+  .about p.sign { font-weight: 400; font-style: italic; }
+  .about p.sign b { font-weight: 600; font-style: normal; color: var(--gold); }
+  .rev .w { display: inline-block; white-space: nowrap; } .rev .c { opacity: .2; }
+  @media (min-width: 640px) { .about { padding: 100px 32px; } .me { width: 190px; } .about .stack { gap: 72px; } }
+
+  /* ---------- SERVICES ---------- */
+  .services { background: var(--sheet); color: #0C0C0C; border-radius: 40px 40px 0 0; padding: 80px 20px; }
+  .services .big-title { color: #0C0C0C; margin-bottom: 60px; }
+  .list { max-width: 64rem; margin: 0 auto; }
+  .item { display: flex; align-items: flex-start; gap: 20px; padding: 30px 0; border-bottom: 1px solid rgba(12,12,12,.15); }
+  .item:first-child { border-top: 1px solid rgba(12,12,12,.15); }
+  .item .n { font-weight: 900; line-height: 1; font-size: clamp(3rem, 10vw, 140px); min-width: 1.15em; }
+  .item .t { display: flex; flex-direction: column; gap: 10px; }
+  .item h3 { font-weight: 500; text-transform: uppercase; font-size: clamp(1rem, 2.2vw, 2.1rem); }
+  .item p { font-weight: 300; line-height: 1.6; max-width: 42rem; opacity: .65; font-size: clamp(.85rem, 1.6vw, 1.25rem); }
+  @media (min-width: 640px) { .services { border-radius: 50px 50px 0 0; padding: 96px 32px; } .item { gap: 32px; padding: 38px 0; } .services .big-title { margin-bottom: 80px; } }
+  @media (min-width: 768px) { .services { border-radius: 60px 60px 0 0; padding: 128px 40px; } .item { gap: 48px; padding: 46px 0; } .services .big-title { margin-bottom: 110px; } }
+
+  /* ---------- PORTFOLIO (sticky stacking album cards) ---------- */
+  .portfolio { position: relative; z-index: 10; background: var(--bg); border-radius: 40px 40px 0 0; margin-top: -40px; padding: 80px 20px 40px; }
+  .portfolio .big-title { margin-bottom: 18px; }
+  .portfolio .sub { text-align: center; color: var(--muted); font-weight: 300; margin-bottom: 56px; }
+  .cards { max-width: 72rem; margin: 0 auto; }
+  .cbox { height: 85vh; min-height: 520px; }
+  .sticky { position: sticky; top: 90px; }
+  .acard { position: relative; border: 2px solid var(--ink); background: var(--bg); border-radius: 40px; padding: 16px; transform-origin: top center; will-change: transform; cursor: pointer; }
+  .acard .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+  .acard .who { display: flex; align-items: center; gap: 14px; }
+  .acard .num { font-weight: 900; line-height: 1; font-size: clamp(3rem, 10vw, 130px); }
+  .acard .kind { font-weight: 300; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-size: clamp(.7rem, 1.2vw, 1rem); }
+  .acard h3 { font-weight: 500; text-transform: uppercase; font-size: clamp(1.1rem, 2.4vw, 2.1rem); line-height: 1.1; }
+  .imgs { display: flex; gap: 10px; }
+  .c1 { width: 40%; display: flex; flex-direction: column; gap: 10px; } .c2 { width: 60%; }
+  .acard img { width: 100%; object-fit: cover; border-radius: 28px; background: #1a1713; }
+  .c1 img:first-child { height: clamp(110px, min(16vw, 19vh), 230px); }
+  .c1 img:last-child  { height: clamp(130px, min(22vw, 27vh), 340px); }
+  .c2 img { height: 100%; }
+  .soon { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 28px; width: 100%; height: clamp(200px, 30vh, 320px); }
+  @media (min-width: 640px) { .portfolio { border-radius: 50px 50px 0 0; margin-top: -48px; padding: 96px 32px 40px; } .acard { border-radius: 50px; padding: 24px; } .acard img, .soon { border-radius: 40px; } .imgs, .c1 { gap: 16px; } .acard .top { margin-bottom: 22px; } .acard .who { gap: 30px; } .sticky { top: 110px; } }
+  @media (min-width: 768px) { .portfolio { border-radius: 60px 60px 0 0; margin-top: -56px; padding: 128px 40px 40px; } .acard { border-radius: 60px; padding: 32px; } .acard img, .soon { border-radius: 48px; } .sticky { top: 120px; } }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews { padding: 90px 20px 40px; }
+  .reviews .big-title { margin-bottom: 14px; }
+  .reviews .sub { text-align: center; color: var(--muted); font-weight: 300; margin-bottom: 48px; }
+  .qgrid { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .quote { border: 1px solid var(--line); border-radius: 28px; padding: 28px; }
+  .quote p { font-weight: 300; font-style: italic; line-height: 1.7; margin-bottom: 16px; }
+  .quote strong { color: var(--gold); font-weight: 500; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; }
+  @media (max-width: 860px) { .qgrid { grid-template-columns: 1fr; } }
+
+  /* ---------- CONTACT ---------- */
+  .contact { padding: 90px 20px 70px; }
+  .contact .big-title { margin-bottom: 56px; }
+  .cgrid { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .cinfo p { font-weight: 300; margin-bottom: 16px; font-size: 1.1rem; }
+  .cinfo a { border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
+  .cinfo a:hover { color: var(--gold); border-color: var(--gold); }
   form { display: grid; gap: 14px; }
-  input, select, textarea { width: 100%; background: var(--bg-soft); border: 1px solid #6b5a4a33; color: var(--text); padding: 14px 16px; border-radius: 8px; font-family: inherit; font-size: .95rem; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-  textarea { min-height: 120px; resize: vertical; }
-  form button { cursor: pointer; font-family: inherit; }
+  input, select, textarea { width: 100%; background: #161411; border: 1px solid var(--line); color: var(--ink); padding: 15px 18px; border-radius: 18px; font-family: inherit; font-size: 1rem; font-weight: 300; color-scheme: dark; }
+  input::placeholder, textarea::placeholder { color: #8a8174; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  textarea { min-height: 130px; resize: vertical; }
+  form .btn-book { justify-self: start; }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; gap: 36px; } }
 
-  footer { border-top: 1px solid #6b5a4a26; padding: 30px 0; text-align: center; color: var(--muted); font-size: .85rem; }
-  .socials { display: flex; gap: 20px; justify-content: center; margin-bottom: 12px; }
-  .socials a:hover { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); padding: 34px 20px; text-align: center; color: var(--muted); font-size: .9rem; font-weight: 300; }
+  .socials { display: flex; gap: 24px; justify-content: center; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+  .socials a:hover { color: var(--gold); }
 
-  /* Categories */
-  .loading { color: var(--muted); }
-  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .cat { position: relative; background: var(--bg); border: 1px solid #6b5a4a26; border-radius: var(--radius); overflow: hidden; cursor: pointer; text-align: left; font-family: inherit; color: inherit; padding: 0; box-shadow: 0 6px 20px rgba(107,90,74,.07); transition: transform .25s, border-color .25s; }
-  .cat:hover { border-color: var(--accent); }
-  .cat-img { aspect-ratio: 4/3; background: linear-gradient(135deg, #efe4d2, #f6efe4) center/cover; transition: transform .5s; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .9rem; }
-  .cat-wrap { overflow: hidden; }
-  .cat:hover .cat-img { transform: scale(1.05); }
-  .cat-info { padding: 18px 22px 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .cat-info h3 { font-size: 1.35rem; }
-  .cat-info span { color: var(--sky); font-size: .85rem; font-weight: 600; }
-
-  /* Mouse-tilt glare */
-  .cat::after, .card::after, .gi::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 55%); }
-  .cat:hover::after, .card:hover::after, .gi:hover::after { opacity: 1; }
-
-  /* Gallery */
-  .gallery { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 0%, #3a2f26 0%, #241d18 55%, #1a1511 100%); color: #f3e9d8; z-index: 90; overflow-y: auto; display: none; }
+  /* ---------- Album view ---------- */
+  .gallery { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 0%, #2a241c 0%, #151210 55%, #0C0C0C 100%); color: var(--ink); z-index: 90; overflow-y: auto; display: none; }
   .gallery.open { display: block; }
-  .gallery-head { position: sticky; top: 0; background: rgba(26,21,17,.92); backdrop-filter: blur(10px); border-bottom: 1px solid #c9a96e55; display: flex; align-items: center; gap: 14px; padding: 14px 4%; z-index: 2; }
-  .gallery-head h3 { font-size: 1.5rem; color: #f3e9d8; }
-  .gallery-head span { color: #c9a96e; font-size: .9rem; margin-left: auto; }
-  .back, .show-btn { background: none; border: 1px solid #c9a96e; color: #e3c78f; padding: 8px 20px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: .9rem; }
-  .back:hover, .show-btn { background: #c9a96e; color: #241d18; }
+  .gallery-head { position: sticky; top: 0; background: rgba(12,12,12,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 14px 4%; z-index: 2; }
+  .gallery-head h3 { font-size: 1.6rem; font-weight: 600; text-transform: uppercase; }
+  .gallery-head span { color: var(--gold); font-size: .9rem; margin-left: auto; }
+  @media (max-width: 560px) { .gallery-head { gap: 8px; padding: 12px 3%; } .gallery-head h3 { font-size: 1.1rem; } .gallery-head span { font-size: .72rem; white-space: nowrap; } .back, .show-btn { padding: 7px 12px; font-size: .78rem; white-space: nowrap; } }
+  .back, .show-btn { background: none; border: 1px solid var(--gold); color: #e3c78f; padding: 8px 20px; border-radius: 999px; cursor: pointer; font-size: .9rem; }
+  .back:hover, .show-btn { background: var(--gold); color: #1b1208; }
   .show-btn:hover { filter: brightness(1.08); }
   .gallery-grid { column-width: 260px; column-gap: 14px; padding: 24px 4% 60px; max-width: 1280px; margin: 0 auto; }
-  .gi { position: relative; margin-bottom: 14px; border-radius: 8px; overflow: hidden; cursor: zoom-in; break-inside: avoid; background: #3a2f26; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+  .gi { position: relative; margin-bottom: 14px; border-radius: 14px; overflow: hidden; cursor: zoom-in; break-inside: avoid; background: #241e18; box-shadow: 0 6px 22px rgba(0,0,0,.4); }
   .gi img, .gi video { width: 100%; display: block; }
+  .gi::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.35), transparent 55%); }
+  .gi:hover::after { opacity: 1; }
   .gi .play { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.92); color: #2b2622; display: flex; align-items: center; justify-content: center; font-size: .85rem; padding-left: 2px; z-index: 1; }
   .empty { text-align: center; color: var(--muted); padding: 80px 20px; column-span: all; }
-  .cat-img video { width: 100%; height: 100%; object-fit: cover; }
 
-  /* Slideshow */
-  .show { position: fixed; inset: 0; z-index: 110; background: #14110f; display: none; overflow: hidden; color: #fff;
+  /* ---------- Slideshow ---------- */
+  .show { position: fixed; inset: 0; z-index: 110; background: #0C0C0C; display: none; overflow: hidden; color: #fff;
     --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --bx: 0px; --by: 0px; --gx: 50%; --gy: 50%; }
   .show.open { display: block; }
   .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-  .slide-bg { position: absolute; inset: -90px; background-size: cover; background-position: center; filter: blur(42px) brightness(.55) saturate(1.3);
-    transform: translate3d(var(--bx), var(--by), 0) scale(1.1); will-change: transform; }
-  .slide-bg.dark { background: radial-gradient(circle at 50% 40%, #3a2f27, #14110f 70%); filter: none; }
+  .slide-bg { position: absolute; inset: -90px; background-size: cover; background-position: center; filter: blur(42px) brightness(.55) saturate(1.3); transform: translate3d(var(--bx), var(--by), 0) scale(1.1); will-change: transform; }
+  .slide-bg.dark { background: radial-gradient(circle at 50% 40%, #3a2f27, #0C0C0C 70%); filter: none; }
   .slide-fg { position: relative; transform: perspective(1400px) rotateY(var(--ry)) rotateX(var(--rx)) translate3d(var(--tx), var(--ty), 0); will-change: transform; }
   .slide-fg::after { content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.2), transparent 55%); }
   .slide-fg .kb { animation: kb var(--dur, 6500ms) ease-out forwards; }
@@ -172,11 +215,10 @@
   @keyframes outA { to { opacity: 0; transform: scale(1.06); filter: blur(8px); } }
   .show-ui { position: absolute; inset: 0; pointer-events: none; transition: opacity .4s; z-index: 5; }
   .show-ui > * { pointer-events: auto; }
-  .show.idle .show-ui { opacity: 0; }
-  .show.idle { cursor: none; }
-  .show-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; background: linear-gradient(rgba(0,0,0,.55), transparent); font-family: 'Playfair Display', serif; font-size: 1.25rem; }
+  .show.idle .show-ui { opacity: 0; } .show.idle { cursor: none; }
+  .show-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; background: linear-gradient(rgba(0,0,0,.55), transparent); font-size: 1.25rem; font-weight: 500; text-transform: uppercase; }
   .show-top div { display: flex; gap: 10px; }
-  .show button { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; font-size: 1.05rem; backdrop-filter: blur(6px); font-family: inherit; }
+  .show button { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; font-size: 1.05rem; backdrop-filter: blur(6px); }
   .show button:hover { background: rgba(255,255,255,.3); }
   .show-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 2rem !important; line-height: 1; padding-bottom: 4px; }
   .show-nav.prev { left: 18px; } .show-nav.next { right: 18px; }
@@ -185,64 +227,115 @@
   .show-progress { flex: 1; height: 3px; background: rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; }
   .show-progress i { display: block; height: 100%; width: 0; background: #d9b77a; }
   @keyframes bar { from { width: 0; } to { width: 100%; } }
-  @media (prefers-reduced-motion: reduce) { .slide-fg .kb, .hero-slide.on { animation: none; } .slide { animation: none !important; } }
   @media (max-width: 800px) { .slide-fg img, .slide-fg video { max-width: 94vw; max-height: 70vh; } .show-nav { display: none; } }
-
-  @media (max-width: 800px) {
-    section { padding: 64px 0; }
-    nav ul { position: absolute; top: 70px; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 24px 4%; gap: 18px; display: none; border-bottom: 1px solid #6b5a4a26; }
-    nav ul.open { display: flex; }
-    .menu-btn { display: block; }
-    .nav-cta { display: none; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-  }
-  @media (max-width: 900px) { .cats, .cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .cats, .cards { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .slide-fg .kb { animation: none; } .slide { animation: none !important; } .fade { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
 
-<header>
-  <nav class="container">
-    <a href="#home" class="logo">MK Photography<span>.</span></a>
-    <ul id="menu">
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="#contact" class="btn btn-primary nav-cta">Book Now</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-  </nav>
-</header>
+<!-- Mini bar (shows after you scroll past the hero) -->
+<div class="topbar" id="topbar">
+  <a href="#home" class="brand">MK Photography<span>.</span></a>
+  <ul><li><a href="#about">About</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a href="#contact" class="btn-book">Book Now</a>
+</div>
 
-<!-- Hero -->
-<section class="hero" id="home">
-  <div class="hero-slides" id="heroSlides" data-depth="-16"></div>
-  <div class="container">
-    <img onerror="this.style.display='none'" src="assets/Logo.png" alt="MK Photography logo" class="hero-logo" data-depth="18">
-    <p class="eyebrow" data-depth="10">Chennai &amp; Kodavasal</p>
-    <h1 data-depth="12">Capturing moments<br>that last forever</h1>
-    <p data-depth="7">Wedding, pre-wedding, portrait, maternity, birthday and event photography — told with honest light and a timeless eye.</p>
-    <div class="actions" data-depth="6">
-      <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
-      <a href="#contact" class="btn btn-ghost">Get a Quote</a>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <nav class="nav fade" style="--fy:-20px">
+      <a href="#home" class="nav-logo" aria-label="MK Photography"><img src="assets/Logo.png" alt="MK Photography" onerror="this.parentNode.textContent='MK'"></a>
+      <a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="h-wrap"><h1 class="grad fade" id="heroTitle" style="--fy:40px;--d:.15s">MK Photography</h1></div>
+    <div class="spacer"></div>
+    <div class="bottom">
+      <p class="tag fade" style="--fy:20px;--d:.35s">Wedding &amp; portrait photographer in Chennai &amp; Kodavasal</p>
+      <div class="fade" style="--fy:20px;--d:.5s"><a href="#contact" class="btn-book">Book Now</a></div>
     </div>
-  </div>
-</section>
+    <div class="hero-card empty" id="heroCard"><div class="fade" style="--fy:30px;--d:.6s"><div id="magnet"><div class="magnet-in" id="magnetIn"><img id="heroImg" alt="MK Photography wedding photo" draggable="false"></div></div></div></div>
+  </section>
 
-<!-- Portfolio -->
-<section id="portfolio">
-  <div class="container">
-    <p class="eyebrow">Portfolio</p>
-    <h2 class="section-title">Selected Work</h2>
-    <p class="section-sub">Pick a category to see all the photos.</p>
-    <div class="cats" id="cats"><p class="loading">Loading…</p></div>
-  </div>
-</section>
+  <!-- MARQUEE (photos from your albums) -->
+  <section class="marquee none" id="marquee" aria-hidden="true"><div class="row" id="row1"></div><div class="row" id="row2"></div></section>
 
-<!-- Gallery (opens when a category is clicked) -->
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="deco d1 fade slow" style="--fx:-80px;--fy:0px;--d:.1s" hidden></div>
+    <div class="deco d2 fade slow" style="--fx:-80px;--fy:0px;--d:.25s" hidden></div>
+    <div class="deco d3 fade slow" style="--fx:80px;--fy:0px;--d:.15s" hidden></div>
+    <div class="deco d4 fade slow" style="--fx:80px;--fy:0px;--d:.3s" hidden></div>
+    <div class="stack">
+      <div class="blk">
+        <div class="me fade" style="background-image:url('assets/about.png')"></div>
+        <h2 class="big-title grad fade" style="--fy:40px">About me</h2>
+        <p class="rev" id="rev">Hi, I'm M. Manikandan, a photographer serving Chennai &amp; Kodavasal, passionate about capturing real emotions and natural light. Every shoot tells a story, and my goal is to tell yours in a way you'll love looking back on for years to come.</p>
+        <p class="soft fade">From our first conversation to the final delivery, I make sure you enjoy a relaxed, friendly, and professional experience.</p>
+        <p class="sign fade"><b>MK Photography</b> — Capturing Moments, Creating Memories.</p>
+      </div>
+      <a href="#contact" class="btn-book fade">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <h2 class="big-title fade">Services</h2>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio" id="portfolio">
+    <h2 class="big-title grad fade">Portfolio</h2>
+    <p class="sub fade">Tap an album to see every photo and video.</p>
+    <div class="cards" id="cards"><p class="sub">Loading…</p></div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <h2 class="big-title grad fade">Kind Words</h2>
+    <p class="sub fade">Replace these with your real client reviews.</p>
+    <div class="qgrid">
+      <div class="quote fade"><p>“Sample review text. Add a real client's feedback about the shoot experience here.”</p><strong>— Client Name</strong></div>
+      <div class="quote fade" style="--d:.1s"><p>“Sample review text. Add a real client's feedback about the shoot experience here.”</p><strong>— Client Name</strong></div>
+      <div class="quote fade" style="--d:.2s"><p>“Sample review text. Add a real client's feedback about the shoot experience here.”</p><strong>— Client Name</strong></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="big-title grad fade">Let's talk</h2>
+    <div class="cgrid">
+      <div class="cinfo fade">
+        <p>Tell me about your date and idea. I usually reply within 24 hours.</p>
+        <p>📞 <a href="tel:+916382787196">+91 6382 787196</a></p>
+        <p>✉️ <a href="mailto:mkphotography27@gmail.com">mkphotography27@gmail.com</a></p>
+        <p>💬 <a href="https://wa.me/916382787196" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+        <p>📍 Chennai &amp; Kodavasal, Tamil Nadu</p>
+      </div>
+      <!-- Form sends via Formspree (free). Replace YOUR_FORM_ID after signing up at formspree.io -->
+      <form class="fade" style="--d:.1s" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="tel" name="phone" placeholder="Phone number">
+        <select name="service"><option>Wedding</option><option>Pre-Wedding</option><option>Portrait</option><option>Maternity</option><option>Birthday</option><option>Events</option></select>
+        <input type="date" name="date">
+        <textarea name="message" placeholder="Tell me about your shoot…"></textarea>
+        <button type="submit" class="btn-book">Send Enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="socials">
+      <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com/yourpage" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    © <span id="year"></span> MK Photography · M. Manikandan. All rights reserved.
+  </footer>
+</main>
+
+<!-- Album view (opens when an album card is clicked) -->
 <div class="gallery" id="gallery" aria-hidden="true">
   <div class="gallery-head">
     <button class="back" id="galBack" type="button">← Back</button>
@@ -253,93 +346,7 @@
   <div class="gallery-grid" id="galGrid"></div>
 </div>
 
-<!-- Services -->
-<section class="services" id="services">
-  <div class="container">
-    <p class="eyebrow">Services</p>
-    <h2 class="section-title">What I Offer</h2>
-    <p class="section-sub">Wedding, Pre-Wedding, Portrait, Maternity, Birthday and Events. Call or WhatsApp for a custom quote.</p>
-    <div class="cards">
-      <div class="card"><div class="icon">💍</div><h3>Wedding</h3><p>Full-day coverage of every ritual and emotion, candid and traditional, with a beautifully edited gallery.</p><div class="price">Contact for quote</div></div>
-      <div class="card"><div class="icon">💑</div><h3>Pre-Wedding</h3><p>Romantic, cinematic shoots before the big day, at the locations you love.</p><div class="price">Contact for quote</div></div>
-      <div class="card"><div class="icon">📸</div><h3>Portrait</h3><p>Individual, couple and family portraits in natural light, indoors or outdoors.</p><div class="price">Contact for quote</div></div>
-      <div class="card"><div class="icon">🤰</div><h3>Maternity</h3><p>Soft, elegant sessions that celebrate this special chapter of your life.</p><div class="price">Contact for quote</div></div>
-      <div class="card"><div class="icon">🎂</div><h3>Birthday</h3><p>Kids' and milestone birthdays captured with all the joy and fun.</p><div class="price">Contact for quote</div></div>
-      <div class="card"><div class="icon">🎉</div><h3>Events</h3><p>Engagements, baby showers, cultural, family and corporate events covered with care.</p><div class="price">Contact for quote</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- About -->
-<section id="about">
-  <div class="container about-grid">
-    <div class="about-img" style="background-image:url('assets/about.png'), linear-gradient(135deg,#efe4d2,#f6efe4); background-position:center top; background-size:cover"></div>
-    <div>
-      <p class="eyebrow">About</p>
-      <h2 class="section-title">Hi, I'm M. Manikandan</h2>
-      <p style="color:var(--muted);margin-bottom:14px">I'm a photographer serving Chennai &amp; Kodavasal, passionate about capturing real emotions and natural light. Every shoot tells a story, and my goal is to tell yours in a way you'll love looking back on for years to come.</p>
-      <p style="color:var(--muted);margin-bottom:14px">From our first conversation to the final delivery, I make sure you enjoy a relaxed, friendly, and professional experience.</p>
-      <p style="color:var(--text);font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;margin-top:20px"><strong style="font-weight:600">MK Photography</strong> — Capturing Moments, Creating Memories.</p>
-      <div class="stats">
-        <div><strong>Weddings</strong><span>&amp; Pre-Wedding</span></div>
-        <div><strong>Portraits</strong><span>&amp; Maternity</span></div>
-        <div><strong>Events</strong><span>&amp; Birthdays</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Testimonials -->
-<section class="testimonials" id="reviews">
-  <div class="container">
-    <p class="eyebrow">Reviews</p>
-    <h2 class="section-title">Kind Words</h2>
-    <p class="section-sub">Replace these with your real client reviews.</p>
-    <div class="cards">
-      <div class="quote"><p>“Sample review text. Add a real client's feedback about the shoot experience here.”</p><strong>— Client Name</strong></div>
-      <div class="quote"><p>“Sample review text. Add a real client's feedback about the shoot experience here.”</p><strong>— Client Name</strong></div>
-      <div class="quote"><p>“Sample review text. Add a real client's feedback about the shoot experience here.”</p><strong>— Client Name</strong></div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-  <div class="container contact-grid">
-    <div class="contact-info">
-      <p class="eyebrow">Contact</p>
-      <h2 class="section-title">Let's work together</h2>
-      <p>Tell me about your date and idea. I usually reply within 24 hours.</p>
-      <p>📞 <a href="tel:+916382787196">+91 6382 787196</a></p>
-      <p>✉️ <a href="mailto:mkphotography27@gmail.com">mkphotography27@gmail.com</a></p>
-      <p>💬 <a href="https://wa.me/916382787196" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
-      <p>📍 Chennai &amp; Kodavasal, Tamil Nadu</p>
-    </div>
-
-    <!-- Form sends via Formspree (free). Replace YOUR_FORM_ID after signing up at formspree.io -->
-    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="tel" name="phone" placeholder="Phone number">
-      <select name="service">
-        <option>Wedding</option><option>Pre-Wedding</option><option>Portrait</option><option>Maternity</option><option>Birthday</option><option>Events</option>
-      </select>
-      <input type="date" name="date">
-      <textarea name="message" placeholder="Tell me about your shoot…"></textarea>
-      <button type="submit" class="btn btn-primary">Send Enquiry</button>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <div class="socials">
-    <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://facebook.com/yourpage" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a>
-  </div>
-  © <span id="year"></span> MK Photography · M. Manikandan. All rights reserved.
-</footer>
-
+<!-- Slideshow -->
 <div class="show" id="show" aria-hidden="true">
   <div id="showStage"></div>
   <div class="show-ui">
@@ -373,11 +380,12 @@
   ];
   // Used only when the site is opened from somewhere other than username.github.io
   const FALLBACK_REPO = { owner: 'dreamframephotography', repo: 'MK-Photography' };
-  // Backup list (only used if GitHub's folder listing is unavailable). Example: wedding: ['a.jpg','b.mp4']
-  const MANUAL = {};
-  // Exact cover file (inside assets/) for an album. Used even if auto-detection finds nothing.
-  const COVERS = { wedding: 'wedding Cover.jpg' };
-  const BUILD = 'v9-hero';
+  const MANUAL = {};                         // backup list if GitHub's listing is unavailable: wedding: ['a.jpg','b.mp4']
+  const COVERS = { wedding: 'wedding Cover.jpg' };   // exact cover file (inside assets/) for an album
+  // Hero photo (file name in assets/, extension optional). Falls back to any wide Wedding / Pre-Wedding photo.
+  const HERO_IMAGE = 'wedding-1';
+  const COVER_POS = {};                      // optional per-album crop override, e.g. { wedding: '40% 30%' }
+  const BUILD = 'v11-dark';
   const SLIDE_MS = 5000;
 
   const IMG_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
@@ -387,6 +395,20 @@
   const enc = n => encodeURIComponent(n).replace(/'/g, '%27');
   const $ = id => document.getElementById(id);
 
+  // ================= Static content =================
+  const SERVICES = [
+    ['Wedding', 'Full-day coverage of every ritual and emotion, candid and traditional, with a beautifully edited gallery.'],
+    ['Pre-Wedding', 'Romantic, cinematic shoots before the big day, at the locations you love.'],
+    ['Portrait', 'Individual, couple and family portraits in natural light, indoors or outdoors.'],
+    ['Maternity', 'Soft, elegant sessions that celebrate this special chapter of your life.'],
+    ['Birthday', "Kids' and milestone birthdays captured with all the joy and fun."],
+    ['Events', 'Engagements, baby showers, cultural, family and corporate events covered with care.']
+  ];
+  $('list').innerHTML = SERVICES.map((s, i) =>
+    `<div class="item fade" style="--d:${(i * 0.08).toFixed(2)}s"><span class="n">0${i + 1}</span><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
+  $('year').textContent = new Date().getFullYear();
+
+  // ================= Finding the photos (ONE GitHub request) =================
   function repoInfo() {
     const host = location.hostname;
     if (host.endsWith('.github.io')) {
@@ -397,10 +419,8 @@
     }
     return FALLBACK_REPO;
   }
-
-  // ONE request lists every file in the repo (keeps us far below GitHub's API limit).
   // Album photos can live in a folder (assets/wedding/x.jpg) OR directly in assets/ with the album
-  // name at the start of the file name (assets/wedding-1.JPG, assets/pre-wedding-2.jpg, assets/events-3.mp4).
+  // name at the start of the file name (assets/wedding-1.JPG, assets/Pre-Wedding - 2.jpg, assets/events-3.mp4).
   const isMedia = n => IMG_RE.test(n) || VID_RE.test(n);
   const CACHE_KEY = 'mk4_paths';
   function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } }
@@ -419,10 +439,10 @@
     }
     return null;
   }
+  const norm = n => n.toLowerCase().replace(/\.[^.]+$/, '').replace(/[\s_-]+/g, '');
   function listsFromPaths(paths) {
-    // A file called "<album> cover" (e.g. "wedding Cover.jpg", "wedding-cover.jpg", or "cover.jpg" inside the
+    // A file called "<album> cover" (e.g. "wedding Cover.jpg", "Pre-Wedding Cover.jpg", or "cover.jpg" inside the
     // album folder) becomes the album's cover picture.
-    const norm = n => n.toLowerCase().replace(/\.[^.]+$/, '').replace(/[\s_-]+/g, '');
     return CATEGORIES.map(cat => {
       const kn = norm(cat.key); let entries = [], cover = null;
       paths.forEach(pth => {
@@ -446,80 +466,7 @@
     });
   }
 
-  // ================= Mouse tilt (3D + glare) =================
-  function tilt(el, max = 8, lift = -6) {
-    if (reduce || !fine) return;
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      el.style.transition = 'transform .12s ease-out, box-shadow .25s, border-color .25s';
-      el.style.transform = `perspective(900px) rotateX(${(.5 - py) * max}deg) rotateY(${(px - .5) * max}deg) translateY(${lift}px) scale(1.015)`;
-      el.style.setProperty('--mx', px * 100 + '%');
-      el.style.setProperty('--my', py * 100 + '%');
-    });
-    el.addEventListener('pointerleave', () => {
-      el.style.transition = 'transform .5s ease, box-shadow .25s, border-color .25s';
-      el.style.transform = '';
-    });
-  }
-  document.querySelectorAll('.card').forEach(c => tilt(c, 6, -4));
-
-  // ================= Hero: mouse parallax + photo slideshow =================
-  const hero = $('home');
-  const layers = [...hero.querySelectorAll('[data-depth]')];
-  let htx = 0, hty = 0, hcx = 0, hcy = 0, hraf = 0;
-  function heroLoop() {
-    if (hraf) return;
-    const step = () => {
-      hcx += (htx - hcx) * .08; hcy += (hty - hcy) * .08;
-      layers.forEach(l => { const d = +l.dataset.depth; l.style.transform = `translate3d(${hcx * d}px, ${hcy * d}px, 0)`; });
-      if (Math.abs(htx - hcx) > .001 || Math.abs(hty - hcy) > .001) hraf = requestAnimationFrame(step); else hraf = 0;
-    };
-    hraf = requestAnimationFrame(step);
-  }
-  if (!reduce) {
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      htx = (e.clientX - r.left) / r.width - .5; hty = (e.clientY - r.top) / r.height - .5; heroLoop();
-    });
-    hero.addEventListener('pointerleave', () => { htx = hty = 0; heroLoop(); });
-  }
-  // Hero = ONE still couple photo (no slideshow, no zoom). It uses wedding-1 (HERO_IMAGE), then any wide Wedding / Pre-Wedding photo.
-  // To use another photo, set HERO_IMAGE = 'file-name' (with or without extension).
-  const HERO_IMAGE = 'wedding-1';
-  function buildHeroSlides() {
-    const box = $('heroSlides'); box.innerHTML = '';
-    const cand = [];
-    // HERO_IMAGE is matched by name without extension (case-insensitive), e.g. 'wedding-1' finds wedding-1.JPG
-    const bare = x => decodeURIComponent(x.split('/').pop()).replace(/\.[^.]+$/, '').toLowerCase();
-    const all = []; CATEGORIES.forEach(c => (photosByCat[c.key] || []).filter(i => i.type === 'image').forEach(i => all.push(i.src)));
-    if (HERO_IMAGE) all.filter(x => bare(x) === HERO_IMAGE.replace(/\.[^.]+$/, '').toLowerCase()).forEach(x => cand.push(x));
-    ['wedding', 'pre-wedding'].forEach(k => (photosByCat[k] || []).filter(i => i.type === 'image').forEach(i => cand.push(i.src)));
-    const uniq = [...new Set(cand)].slice(0, 16); if (!uniq.length) return;
-    let idx = 0, fallback = null;
-    const place = (src, img) => {
-      const d = document.createElement('div'); d.className = 'hero-slide on static'; d.style.backgroundImage = `url('${src}')`;
-      try { d.style.backgroundPosition = cropPos(img, Math.max(1, innerWidth) / Math.max(1, innerHeight)); } catch (e) {}
-      box.appendChild(d);
-    };
-    const tryNext = () => {
-      if (idx >= uniq.length) { if (fallback) place(fallback.src, fallback.img); return; }
-      const src = uniq[idx++], img = new Image(); if (location.protocol !== 'file:') img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        if (img.naturalWidth / img.naturalHeight >= 1.3) place(src, img);   // wide photo: nobody gets cropped
-        else { if (!fallback) fallback = { src, img }; tryNext(); }
-      };
-      img.onerror = tryNext; img.src = src;
-    };
-    tryNext();
-  }
-
-  // ================= Smart centering for album covers =================
-  // When a cover has to be cropped to fit the card, shift the crop so the main subject
-  // (the part with the most detail) sits in the middle. Override per album if you like:
-  // const COVER_POS = { wedding: '40% 30%' };
-  const CARD_AR = 4 / 3;
-  const COVER_POS = {};
+  // ================= Smart crop (keeps the subject in frame) =================
   function focalPoint(img) {
     const W = 48, H = Math.max(8, Math.round(48 * img.naturalHeight / img.naturalWidth));
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -540,12 +487,91 @@
     const iar = img.naturalWidth / img.naturalHeight, clamp = v => Math.min(100, Math.max(0, v));
     let px = 50, py = 50;
     if (iar > ar) { const vf = ar / iar; px = clamp((fx - vf / 2) / (1 - vf) * 100); }
-    else if (iar < ar) { const vf = iar / ar; py = clamp((fy - vf / 2) / (1 - vf) * 100); if (iar < 1) py = Math.min(12, py); } // tall photos: keep the head in frame
+    else if (iar < ar) { const vf = iar / ar; py = Math.min(12, clamp((fy - vf / 2) / (1 - vf) * 100)); } // tall photos: keep the head in frame
     return `${px.toFixed(1)}% ${py.toFixed(1)}%`;
   }
+  // set object-position on an <img> once it has loaded (ar = width / height of the frame it sits in)
+  function smartFit(img, ar, key) {
+    const go = () => { try { img.style.objectPosition = (key && COVER_POS[key]) || cropPos(img, ar); } catch (e) {} };
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+  }
 
-  // ================= Album cards =================
-  const catsEl = $('cats');
+  // ================= Scroll reveal =================
+  const io = 'IntersectionObserver' in window && !reduce
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '50px' })
+    : null;
+  function scanFades() { document.querySelectorAll('.fade:not(.seen)').forEach(el => { el.classList.add('seen'); if (io) io.observe(el); else el.classList.add('in'); }); }
+
+  // ================= Hero heading: fit "MK PHOTOGRAPHY" to the screen width =================
+  function fitTitle() {
+    const h = $('heroTitle'); if (!h) return;
+    h.style.fontSize = '100px';
+    const avail = h.parentNode.clientWidth * 0.94 - 8, w = h.getBoundingClientRect().width;
+    if (w > 0) h.style.fontSize = Math.min(avail / w * 100, innerWidth * 0.2) + 'px';
+  }
+  fitTitle(); addEventListener('resize', fitTitle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+  // ================= Hero photo (one still photo, magnet effect) =================
+  function buildHero(lists) {
+    const card = $('heroCard'), img = $('heroImg');
+    const byKey = {}; CATEGORIES.forEach((c, i) => byKey[c.key] = lists[i]);
+    const bare = x => decodeURIComponent(x.split('/').pop()).replace(/\.[^.]+$/, '').toLowerCase();
+    const all = []; CATEGORIES.forEach(c => byKey[c.key].filter(i => i.type === 'image').forEach(i => all.push(i.src)));
+    const cand = [];
+    if (HERO_IMAGE) all.filter(x => bare(x) === HERO_IMAGE.replace(/\.[^.]+$/, '').toLowerCase()).forEach(x => cand.push(x));
+    ['wedding', 'pre-wedding'].forEach(k => byKey[k].filter(i => i.type === 'image').forEach(i => cand.push(i.src)));
+    const uniq = [...new Set(cand)].slice(0, 16);
+    let idx = 0, fallback = null;
+    const place = src => { img.src = src; card.classList.remove('empty'); };
+    const next = () => {
+      if (idx >= uniq.length) { if (fallback) place(fallback); return; }
+      const src = uniq[idx++], p = new Image();
+      p.onload = () => { if (p.naturalWidth / p.naturalHeight >= 1.3) place(src); else { fallback = fallback || src; next(); } };   // wide photo: nobody gets cropped
+      p.onerror = next; p.src = src;
+    };
+    if (uniq.length) next();
+  }
+  (function magnet() {   // the hero photo follows the mouse a little
+    const box = $('magnet'), inner = $('magnetIn');
+    if (reduce || !fine) return;
+    let active = false;
+    addEventListener('mousemove', e => {
+      const b = box.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2, pad = 150, s = 3;
+      const near = Math.abs(cx - e.clientX) < b.width / 2 + pad && Math.abs(cy - e.clientY) < b.height / 2 + pad;
+      if (near) { active = true; inner.style.transition = 'transform .3s ease-out'; inner.style.transform = `translate3d(${(e.clientX - cx) / s}px, ${(e.clientY - cy) / s}px, 0)`; }
+      else if (active) { active = false; inner.style.transition = 'transform .6s ease-in-out'; inner.style.transform = 'translate3d(0,0,0)'; }
+    });
+  })();
+
+  // ================= Marquee + About corner photos =================
+  const row1 = $('row1'), row2 = $('row2'), marquee = $('marquee');
+  function buildMarquee(lists) {
+    const imgs = []; lists.forEach(l => l.filter(i => i.type === 'image').forEach(i => imgs.push(i.src)));
+    const uniq = [...new Set(imgs)];
+    if (uniq.length < 3) { marquee.classList.add('none'); return; }
+    marquee.classList.remove('none');
+    const take = uniq.slice(0, 14), half = Math.ceil(take.length / 2);
+    const fill = a => { let r = a.slice(); while (r.length < 8) r = r.concat(a); return r; };
+    const A = fill(take.slice(0, half)), B = fill(take.slice(half).concat(take.slice(0, 2)));
+    const mk = s => `<img loading="lazy" src="${s}" alt="" draggable="false">`;
+    row1.innerHTML = [...A, ...A, ...A].map(mk).join('');
+    row2.innerHTML = [...B, ...B, ...B].map(mk).join('');
+    marquee.querySelectorAll('img').forEach(im => smartFit(im, 420 / 270));
+    row1.dataset.set = A.length; row2.dataset.set = B.length;
+    onScroll();
+  }
+  function buildDecos(lists) {
+    const pics = lists.map(l => l.cover || (l.find(i => i.type === 'image') || {}).src).filter(Boolean);
+    document.querySelectorAll('.deco').forEach((d, i) => {
+      const src = pics[(i + 1) % pics.length || 0];
+      if (!pics.length) { d.hidden = true; return; }
+      d.hidden = false; d.innerHTML = `<img loading="lazy" src="${src}" alt="">`;
+      smartFit(d.firstChild, 4 / 5);
+    });
+  }
+
+  // ================= Portfolio: sticky stacking album cards =================
   const photosByCat = {};
   function countText(list) {
     const ni = list.filter(i => i.type === 'image').length, nv = list.length - ni, parts = [];
@@ -553,35 +579,35 @@
     if (nv) parts.push(nv + (nv === 1 ? ' video' : ' videos'));
     return parts.join(' · ');
   }
-  function renderCats(lists) {
-    catsEl.innerHTML = '';
+  let stackCards = [];
+  function buildPortfolio(lists) {
+    const wrap = $('cards'); wrap.innerHTML = '';
     CATEGORIES.forEach((cat, i) => {
-      const list = lists[i];
-      photosByCat[cat.key] = list;
-      const btn = document.createElement('button');
-      btn.className = 'cat'; btn.type = 'button';
-      const cover = list.cover ? { src: list.cover, type: 'image' } : (list.find(x => x.type === 'image') || list[0]);
-      let inner = 'Photos coming soon', style = '';
-      if (cover && cover.type === 'image') { style = `style="background-image:url('${cover.src}')"`; inner = ''; }
-      else if (cover) inner = `<video src="${cover.src}#t=0.1" muted playsinline preload="metadata"></video>`;
-      btn.innerHTML = `<div class="cat-wrap"><div class="cat-img" ${style}>${inner}</div></div>
-        <div class="cat-info"><h3>${cat.title}</h3><span>${countText(list)}</span></div>`;
-      btn.onclick = () => openGallery(cat);
-      if (cover && cover.type === 'image') {
-        const el = btn.querySelector('.cat-img'), probe = new Image();
-        probe.onload = () => { try { el.style.backgroundPosition = COVER_POS[cat.key] || cropPos(probe, CARD_AR); } catch (e) {} };
-        if (list.cover) probe.onerror = () => {   // cover file can't be loaded: fall back to the first photo
-          const alt = list.find(x => x.type === 'image');
-          if (alt) { el.style.backgroundImage = `url('${alt.src}')`; el.style.backgroundPosition = 'center'; }
-        };
-        probe.src = cover.src;
-      }
-      tilt(btn, 9, -6);
-      catsEl.appendChild(btn);
+      const list = lists[i]; photosByCat[cat.key] = list;
+      const imgs = list.filter(x => x.type === 'image').map(x => x.src);
+      const cover = list.cover || imgs[0];
+      const pool = cover ? [cover].concat(imgs.filter(s => s !== cover)) : [];
+      const box = document.createElement('div'); box.className = 'cbox';
+      let body;
+      if (!pool.length) body = `<div class="imgs"><div class="soon">${list.length ? 'Videos inside — tap to watch' : 'Photos coming soon'}</div></div>`;
+      else body = `<div class="imgs"><div class="c1"><img loading="lazy" src="${pool[1] || pool[0]}" alt=""><img loading="lazy" src="${pool[2] || pool[0]}" alt=""></div><div class="c2"><img loading="lazy" src="${pool[0]}" alt="${cat.title} photography by MK Photography"></div></div>`;
+      box.innerHTML = `<div class="sticky"><div class="acard" role="button" tabindex="0" aria-label="Open ${cat.title} album">
+        <div class="top"><div class="who"><span class="num grad">0${i + 1}</span><div><div class="kind">${countText(list) || 'Album'}</div><h3>${cat.title}</h3></div></div><button class="btn-ghost" type="button">View Album</button></div>${body}</div></div>`;
+      const card = box.querySelector('.acard');
+      card.onclick = () => openGallery(cat);
+      card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGallery(cat); } };
+      if (pool.length) { const im = card.querySelectorAll('img'); smartFit(im[0], 1.8); smartFit(im[1], 1.25); smartFit(im[2], 1.1, cat.key); }
+      wrap.appendChild(box);
     });
-    buildHeroSlides();
-    showDebug();
+    stackCards = [...wrap.querySelectorAll('.acard')];
+    onScroll();
   }
+
+  function renderAll(lists) {
+    buildHero(lists); buildMarquee(lists); buildDecos(lists); buildPortfolio(lists);
+    scanFades(); showDebug();
+  }
+
   // Open the site with ?debug at the end of the address to see what was found.
   let lastCount = 0;
   function showDebug() {
@@ -592,15 +618,67 @@
     d.textContent = `build ${BUILD}\nrepo ${owner}/${repo}\nmedia files found in assets: ${lastCount}\n` + CATEGORIES.map(c => { const l = photosByCat[c.key] || []; return `${c.title}: ${l.length} items, cover = ${l.cover ? decodeURIComponent(l.cover) : 'none'}`; }).join('\n');
   }
   // Show the last known list instantly, then quietly fetch the fresh list and update if anything changed.
-  async function buildCats() {
+  async function buildAll() {
     const c = readCache();
-    if (c) { lastCount = c.paths.length; renderCats(listsFromPaths(c.paths)); }
+    if (c) { lastCount = c.paths.length; renderAll(listsFromPaths(c.paths)); }
     if (c && Date.now() - c.t < 20000) return;          // refreshed a moment ago
     const paths = await fetchPaths();
-    if (paths) { lastCount = paths.length; if (!c || JSON.stringify(paths) !== JSON.stringify(c.paths)) renderCats(listsFromPaths(paths)); else showDebug(); }
-    else if (!c) renderCats(listsFromPaths([]));
+    if (paths) { lastCount = paths.length; if (!c || JSON.stringify(paths) !== JSON.stringify(c.paths)) renderAll(listsFromPaths(paths)); else showDebug(); }
+    else if (!c) renderAll(listsFromPaths([]));
   }
-  buildCats();
+
+  // ================= About: letter-by-letter reveal =================
+  const rev = $('rev');
+  const revText = rev.textContent.trim();
+  rev.setAttribute('aria-label', revText);
+  rev.innerHTML = revText.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c">${c === '&' ? '&amp;' : c}</span>`).join('')}</span>`).join(' ');
+  const chars = [...rev.querySelectorAll('.c')];
+
+  // ================= One scroll handler (marquee, text reveal, stacking cards, mini bar) =================
+  const hero = $('home'), topbar = $('topbar');
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const vh = innerHeight, sy = scrollY;
+    topbar.classList.toggle('show', sy > hero.offsetHeight * 0.85);
+    if (!marquee.classList.contains('none')) {
+      const off = (sy - (marquee.getBoundingClientRect().top + sy) + vh) * 0.3;
+      const w1 = (+row1.dataset.set || 0) * ((innerWidth <= 640 ? 300 : 420) + 12);
+      row1.style.marginLeft = -w1 + 'px';
+      row1.style.transform = `translateX(${off - 200}px)`;
+      row2.style.transform = `translateX(${-(off - 200)}px)`;
+    }
+    const r = rev.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.6)));
+    const n = chars.length;
+    for (let i = 0; i < n; i++) {
+      const a = i / n, b = (i + 1) / n;
+      chars[i].style.opacity = (0.2 + 0.8 * Math.min(1, Math.max(0, (p - a) / (b - a)))).toFixed(3);
+    }
+    stackCards.forEach((c, i) => {
+      const b = c.closest('.cbox').getBoundingClientRect();
+      const prog = Math.min(1, Math.max(0, -b.top / b.height));
+      const target = 1 - (stackCards.length - 1 - i) * 0.03;
+      c.style.transform = `scale(${(1 + (target - 1) * prog).toFixed(4)})`;
+      c.style.top = (i * 22) + 'px'; c.style.position = 'relative';
+    });
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll(); scanFades(); buildAll();
+
+  // ================= Mouse tilt for gallery photos =================
+  function tilt(el, max = 8, lift = -6) {
+    if (reduce || !fine) return;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.transition = 'transform .12s ease-out';
+      el.style.transform = `perspective(900px) rotateX(${(.5 - py) * max}deg) rotateY(${(px - .5) * max}deg) translateY(${lift}px) scale(1.015)`;
+      el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.style.transition = 'transform .5s ease'; el.style.transform = ''; });
+  }
 
   // ================= Album view =================
   const gallery = $('gallery'), galGrid = $('galGrid');
@@ -626,10 +704,10 @@
       tilt(d, 5, -3);
       galGrid.appendChild(d);
     });
-    gallery.classList.add('open'); gallery.scrollTop = 0;
+    gallery.classList.add('open'); gallery.setAttribute('aria-hidden', 'false'); gallery.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
-  function closeGallery() { gallery.classList.remove('open'); document.body.style.overflow = ''; }
+  function closeGallery() { gallery.classList.remove('open'); gallery.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
   $('galBack').onclick = closeGallery;
   $('galShow').onclick = () => openShow(0, true);
 
@@ -639,7 +717,7 @@
 
   function setPlayBtn() { $('showPlay').textContent = sPlaying ? '❚❚' : '▶'; }
   function setMuteBtn() { $('showMute').textContent = muted ? '🔇' : '🔊'; }
-  function schedule(ms) { clearTimeout(timer); startedAt = performance.now(); remaining = ms; timer = setTimeout(() => goTo(sIdx + 1, 1), ms); }
+  function schedule(ms) { clearTimeout(timer); startedAt = performance.now(); remaining = ms; timer = setTimeout(() => goTo(sIdx + 1), ms); }
 
   function render() {
     const it = sItems[sIdx];
@@ -667,7 +745,7 @@
       const v = cur.vid; v.muted = muted;
       v.play().catch(() => { v.muted = true; muted = true; setMuteBtn(); v.play().catch(() => {}); });
       v.ontimeupdate = () => { bar.style.width = (v.currentTime / (v.duration || 1) * 100) + '%'; };
-      v.onended = () => { if (sPlaying) goTo(sIdx + 1, 1); };
+      v.onended = () => { if (sPlaying) goTo(sIdx + 1); };
       v.onclick = togglePlay;
     }
     const nx = sItems[(sIdx + 1) % sItems.length];
@@ -688,7 +766,6 @@
   }
   function togglePlay() { sPlaying ? pauseShow() : resumeShow(); }
 
-  // mouse-move 3D depth
   let mx = 0, my = 0, cx = 0, cy = 0, loopId = 0;
   function startLoop() {
     cancelAnimationFrame(loopId);
@@ -748,12 +825,6 @@
     const dx = e.changedTouches[0].clientX - tx0;
     if (Math.abs(dx) > 50) goTo(sIdx + (dx < 0 ? 1 : -1));
   });
-
-  // ================= Mobile menu & year =================
-  const menu = $('menu');
-  $('menuBtn').onclick = () => menu.classList.toggle('open');
-  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
-  $('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
